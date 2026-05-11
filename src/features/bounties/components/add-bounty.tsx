@@ -10,6 +10,7 @@ import { useIssueDetailsQuery } from "features/issues/hooks/useIssuesQueries";
 import { useWalletChainQuery } from "features/common/hooks/useWalletQueries";
 import useAddBountyMutation from "../hooks/useAddBountyMutation";
 import { viewFunction } from "features/near/api";
+import { formatLogValue } from "features/common/utils/logging";
 import { useRouter } from "next/router";
 
 import type { Token } from "features/tokens/types";
@@ -74,12 +75,12 @@ export default function AddBounty(props: { issueNumber: number }) {
     if (!issue) return;
 
     /* Getting bounty details for the issue */
-    viewFunction("getBountyByIssue", { issueId: issue?.url })
+      viewFunction("getBountyByIssue", { issueId: issue?.url })
       .then((res) => {
         setDoesBountyExist(res);
       })
       .catch((error) => {
-        console.log(error);
+        console.log(formatLogValue(error));
       });
   }, [issue]);
 

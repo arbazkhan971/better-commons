@@ -7,6 +7,7 @@ import type { Issue, Label } from "../types";
 import { IoIosArrowDown, IoIosArrowUp } from "react-icons/io";
 
 import { useWalletSignedInAccountQuery } from "features/common/hooks/useWalletQueries";
+import { formatLogValue } from "features/common/utils/logging";
 
 import {
   useVotingAccessQuery,
@@ -29,7 +30,9 @@ export function IssuesListItem(props: Props) {
   const signedInAccountQuery = useWalletSignedInAccountQuery();
   const canVote = useVotingAccessQuery();
   const addVote = useVote();
-  const { data } = useIssueVoteCount(issue.number);
+  const voteCount = useIssueVoteCount(issue.number).data as
+    | { votes?: number; voters?: string[] }
+    | undefined;
 
   return (
     <li className="py-2 px-4 dark:hover:bg-zinc-800 hover:bg-gray-200 cursor-pointer overlow flex justify-between ">
@@ -57,10 +60,10 @@ export function IssuesListItem(props: Props) {
       </Link>
       <ListItemMetadata metadata={issue.metadata} />
       <div className="flex flex-col justify-center items-center ">
-        <span>{data?.votes}</span>
+        <span>{voteCount?.votes}</span>
         <IoIosArrowUp
           className={`text-[1.5rem] h-5	opacity-50 transition-all duration-300 hover:opacity-100 ${
-            data?.voters?.includes(signedInAccountQuery.data + "_up") &&
+            voteCount?.voters?.includes(signedInAccountQuery.data + "_up") &&
             "text-[#FF6CE5] opactity-100"
           }`}
           onClick={async (e) => {
@@ -75,7 +78,7 @@ export function IssuesListItem(props: Props) {
                 walletId: signedInAccountQuery.data,
               });
             } catch (e) {
-              console.error(e);
+              console.error(formatLogValue(e));
             }
           }}
         />
@@ -92,11 +95,11 @@ export function IssuesListItem(props: Props) {
                 walletId: signedInAccountQuery.data,
               });
             } catch (e) {
-              console.error(e);
+              console.error(formatLogValue(e));
             }
           }}
           className={`text-[1.5rem] h-5 opacity-50 transition-all duration-300 hover:opacity-100 ${
-            data?.voters?.includes(signedInAccountQuery.data + "_down") &&
+            voteCount?.voters?.includes(signedInAccountQuery.data + "_down") &&
             "text-red-500"
           }`}
         />

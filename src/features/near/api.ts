@@ -1,6 +1,7 @@
 import * as nearApi from "near-api-js";
 
 import { nearChainConfig } from "config";
+import { formatLogValue } from "features/common/utils/logging";
 
 import type { Token } from "features/tokens/types";
 
@@ -94,7 +95,7 @@ export async function addBounty(params: {
   )
     .then((response) => {})
     .catch((error) => {
-      console.log("Fund Error", error);
+      console.log(`Fund Error: ${formatLogValue(error)}`);
     });
 }
 

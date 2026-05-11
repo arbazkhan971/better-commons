@@ -1,4 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
+import { formatLogValue } from "features/common/utils/logging";
 
 export class ApiError extends Error {
   statusCode: number;
@@ -12,7 +13,7 @@ export class ApiError extends Error {
 export function apiErrorHandler(res: NextApiResponse, error: any) {
   const { statusCode = 0, message } = error;
 
-  console.error(error);
+  console.error(`API error: ${formatLogValue(error)}`);
 
   if (statusCode === 500 || statusCode === 0) {
     return res.status(500).json({ error: "Internal Server Error" });

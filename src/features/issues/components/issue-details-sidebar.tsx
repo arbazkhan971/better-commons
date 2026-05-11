@@ -9,6 +9,7 @@ import {
 } from "features/common/hooks/useWalletQueries";
 
 import { utils } from "near-api-js";
+import { formatLogValue } from "features/common/utils/logging";
 
 import type { Issue } from "../types";
 import type { Bounty } from "../../bounties/types";
@@ -28,13 +29,13 @@ export default function IssueDetailsSidebar(props: { issue: Issue }) {
 
 
   const loadBountyDetails = () => {
-    viewFunction("getBountyByIssue", { issueId: props.issue.url })
+      viewFunction("getBountyByIssue", { issueId: props.issue.url })
       .then((res) => {
         setBounty(res);
         setPool(utils.format.formatNearAmount(res?.pool));
       })
       .catch((error) => {
-        console.log(error);
+        console.log(formatLogValue(error));
       });
   };
 
@@ -121,7 +122,7 @@ export default function IssueDetailsSidebar(props: { issue: Issue }) {
           disabled={
             !bounty ||
             !walletIsSignedInQuery.data ||
-            bounty?.workers?.includes(walledId?.data)
+            bounty?.workers?.includes(walledId?.data ?? "")
           }
         >
           {isApplyingToWork ? "Loading..." : "Start Work"}
